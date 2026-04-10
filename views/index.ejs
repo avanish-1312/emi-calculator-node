@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EMI Loan Calculator</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f4f4; padding: 50px; }
+        .calc-container { width: 350px; background: #eee; border: 1px solid #ccc; border-radius: 5px; overflow: hidden; }
+        .header { background: #b3392b; color: white; padding: 10px; text-align: center; font-weight: bold; }
+        .form-group { padding: 15px; display: flex; flex-direction: column; gap: 10px; }
+        .row { display: flex; justify-content: space-between; align-items: center; }
+        input, select { padding: 5px; width: 150px; border: 1px solid #4a90e2; }
+        .buttons { display: flex; justify-content: space-around; padding-bottom: 15px; }
+        button { padding: 8px 20px; cursor: pointer; border-radius: 4px; border: 1px solid #999; }
+        .answer-box { background: white; margin: 10px; padding: 15px; border: 1px solid #ccc; min-height: 50px; }
+    </style>
+</head>
+<body>
+
+<div class="calc-container">
+    <div class="header">EMI Loan Calculator</div>
+    <form action="/calculate" method="POST">
+        <div class="form-group">
+            <div class="row">
+                <label>Loan Amount: $</label>
+                <input type="number" name="loanAmount" step="0.01" value="<%= data.loanAmount || '' %>" required>
+            </div>
+            <div class="row">
+                <label>Loan Tenure:</label>
+                <input type="number" name="tenure" value="<%= data.tenure || '' %>" required>
+            </div>
+            <div class="row">
+                <label></label>
+                <select name="unit"><option>months</option></select>
+            </div>
+            <div class="row">
+                <label>Interest Rate: %</label>
+                <input type="number" name="interestRate" step="0.0001" value="<%= data.interestRate || '' %>" required>
+            </div>
+            <div class="row">
+                <label>Type:</label>
+                <select name="type"><option>in Arrears</option></select>
+            </div>
+        </div>
+        <div class="buttons">
+            <button type="reset" onclick="window.location.href='/'">Clear</button>
+            <button type="submit" style="background: #f9f9f9;">Calculate</button>
+        </div>
+    </form>
+    <div class="answer-box">
+        <strong>Answer:</strong><br><br>
+        <% if (result) { %>
+            <center>Monthly Payment: $<%= result %></center>
+        <% } %>
+    </div>
+</div>
+
+</body>
+</html>
